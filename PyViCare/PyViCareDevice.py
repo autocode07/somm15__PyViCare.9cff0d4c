@@ -177,17 +177,13 @@ class Device:
             return None
 
         currentDateTime = datetime.now()
-        currentTime = currentDateTime.time()
 
         try:
             daySchedule = schedule[VICARE_DAYS[currentDateTime.weekday()]]
         except KeyError: # no schedule for day configured 
             return None
-
-        mode = None
         for s in daySchedule:
             startTime = time.fromisoformat(s["start"])
-            endTime = time.fromisoformat(s["end"])
             if startTime <= currentTime and currentTime <= endTime:
                 if s["mode"] == VICARE_DHW_TEMP2: # temp-2 overrides all other modes
                     return s["mode"]
