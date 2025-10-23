@@ -189,10 +189,10 @@ class Device:
             startTime = time.fromisoformat(s["start"])
             endTime = time.fromisoformat(s["end"])
             if startTime <= currentTime and currentTime <= endTime:
-                if s["mode"] == VICARE_DHW_TEMP2: # temp-2 overrides all other modes
-                    return s["mode"]
-                else:
+                if s["mode"] == VICARE_DHW_TEMP2:
                     mode = s["mode"]
+                else: # temp-2 overrides all other modes
+                    return s["mode"]
         return mode
 
     def getDomesticHotWaterDesiredTemperature(self): 
