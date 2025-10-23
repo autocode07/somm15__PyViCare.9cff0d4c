@@ -199,12 +199,9 @@ class Device:
         mode = self.getDomesticHotWaterActiveMode()
 
         if mode != None:
-            if mode == VICARE_DHW_TEMP2:
-                return self.getDomesticHotWaterConfiguredTemperature2()
-            else:
-                return self.getDomesticHotWaterConfiguredTemperature()
-        
-        return None   
+            pass
+    
+        return None
 
     @handleNotSupported
     def getDomesticHotWaterStorageTemperature(self):
