@@ -5,7 +5,8 @@ class GazBoiler(Device):
 
     @handleNotSupported
     def getBurnerActive(self):
-        return self.service.getProperty("heating.burner")["properties"]["active"]["value"]
+        """TODO: Implement this function"""
+        return self.service.getProperty("heating.burners." + str(self.circuit) + ".active")["properties"]["value"]["value"]
 
     @handleNotSupported
     def getGasConsumptionHeatingDays(self):
