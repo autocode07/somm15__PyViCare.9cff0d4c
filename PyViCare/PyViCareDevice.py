@@ -211,6 +211,7 @@ class Device:
         return self.service.getProperty("heating.dhw.sensors.temperature.hotWaterStorage")["properties"]["value"]["value"]
 
     @handleNotSupported
+    @handleNotSupported
     def getDomesticHotWaterOutletTemperature(self):
         return self.service.getProperty("heating.dhw.sensors.temperature.outlet")["properties"]["value"]["value"]
 
